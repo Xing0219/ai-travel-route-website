@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI个性化旅游路线生成系统 - 基于地图可视化的智能旅行规划平台</title>
+  <meta name="description" content="基于地图可视化的AI个性化旅游路线生成系统，10秒生成专属旅行路线，地图交互编辑，多维数据叠加，时空动态回放。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 24 L16 8 L24 24" stroke="currentColor" stroke-width="2" fill="none"/>
+          <circle cx="16" cy="8" r="3" fill="currentColor"/>
+        </svg>
+        <span>TravelMap AI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">核心功能</a></li>
+        <li><a href="#demo">交互演示</a></li>
+        <li><a href="#architecture">系统架构</a></li>
+        <li><a href="#roadmap">产品路线</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero 区域 -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <canvas id="heroCanvas"></canvas>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">基于地图可视化分析</div>
+      <h1 class="hero-title">
+        AI 个性化<br>
+        <span class="gradient-text">旅游路线生成系统</span>
+      </h1>
+      <p class="hero-desc">
+        在地图上圈选目的地，AI 10秒生成专属路线。支持多维数据叠加、
+        时空动态回放、实时交互编辑，让旅行规划从未如此直观。
+      </p>
+      <div class="hero-actions">
+        <a href="#demo" class="btn btn-primary">体验交互演示</a>
+        <a href="#features" class="btn btn-secondary">了解核心功能</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-target="10">0</span><span class="stat-unit">秒</span>
+          <span class="stat-label">路线生成</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="6">0</span><span class="stat-unit">层</span>
+          <span class="stat-label">数据叠加</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="1140">0</span><span class="stat-unit">+</span>
+          <span class="stat-label">覆盖城市</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="75">0</span><span class="stat-unit">%</span>
+          <span class="stat-label">路线采纳率</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>向下滚动探索</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- 核心功能 -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Core Features</span>
+        <h2 class="section-title">核心功能</h2>
+        <p class="section-desc">以地图可视化为核心交互界面，AI 驱动路线智能生成，覆盖旅行全链路</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" data-aos="fade-up">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/><path d="M14 34 L24 14 L34 34" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="24" cy="14" r="3" fill="currentColor"/></svg>
+          </div>
+          <h3>智能需求采集</h3>
+          <p>支持自然语言对话、地图圈选、场景模板三种输入方式。AI 解析偏好后生成结构化需求卡片，确认即可开始规划。</p>
+          <div class="feature-tags">
+            <span>自然语言</span><span>地图圈选</span><span>模板选择</span>
+          </div>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="4" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="4" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="14" r="3" stroke="currentColor" stroke-width="2"/><circle cx="28" cy="32" r="3" stroke="currentColor" stroke-width="2"/><path d="M18 22 L28 30" stroke="currentColor" stroke-width="2"/><path d="M21 16 L30 14" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/></svg>
+          </div>
+          <h3>AI 路线生成</h3>
+          <p>多目标优化算法综合地理位置、时间、预算、偏好、疲劳度五大约束，10秒内生成包含景点、餐饮、住宿的完整路线。</p>
+          <div class="feature-tags">
+            <span>TSP优化</span><span>约束满足</span><span>10秒生成</span>
+          </div>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="4" y="8" width="40" height="32" rx="4" stroke="currentColor" stroke-width="2"/><path d="M4 16 H44" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="28" r="4" stroke="currentColor" stroke-width="2"/><circle cx="34" cy="24" r="3" stroke="currentColor" stroke-width="2"/><path d="M18 28 L32 24" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></svg>
+          </div>
+          <h3>地图可视化展示</h3>
+          <p>路线节点、交通路径、时间轴在交互式地图上直观展示。支持缩放、平移、点击查看详情，不同颜色区分每日行程。</p>
+          <div class="feature-tags">
+            <span>交互地图</span><span>路线连线</span><span>信息卡片</span>
+          </div>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M8 38 L16 20 L24 28 L32 12 L40 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="16" cy="20" r="3" fill="currentColor"/><circle cx="24" cy="28" r="3" fill="currentColor"/><circle cx="32" cy="12" r="3" fill="currentColor"/></svg>
+          </div>
+          <h3>路线交互编辑</h3>
+          <p>在地图上拖拽调整景点顺序、增删节点、修改停留时间，系统实时重新计算路线距离和时间。一键智能重排优化。</p>
+          <div class="feature-tags">
+            <span>拖拽调整</span><span>实时计算</span><span>智能重排</span>
+          </div>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="8" width="32" height="32" rx="4" stroke="currentColor" stroke-width="2"/><path d="M8 20 H40" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M8 32 H40" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M20 8 V40" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="14" cy="14" r="2" fill="currentColor"/><circle cx="28" cy="14" r="2" fill="currentColor"/><circle cx="36" cy="26" r="2" fill="currentColor"/><circle cx="14" cy="38" r="2" fill="currentColor"/></svg>
+          </div>
+          <h3>多图层管理</h3>
+          <p>景点、餐饮、住宿、交通、热力图、天气六大数据图层自由切换和叠加，全方位掌握目的地信息。</p>
+          <div class="feature-tags">
+            <span>6大数据层</span><span>自由叠加</span><span>热力图</span>
+          </div>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="2"/><path d="M24 6 A18 18 0 0 1 42 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="currentColor"/><path d="M24 24 L34 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>时空演变回放</h3>
+          <p>路线按时间轴在地图上动态播放，速度可调（1x/2x/4x），经过景点时自动弹出信息卡片，直观呈现行程节奏。</p>
+          <div class="feature-tags">
+            <span>时间轴</span><span>动态回放</span><span>速度可调</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交互演示 -->
+  <section class="section demo-section" id="demo">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Interactive Demo</span>
+        <h2 class="section-title">交互演示</h2>
+        <p class="section-desc">体验 AI 路线生成的核心流程：输入需求 → 地图展示 → 路线编辑 → 时空回放</p>
+      </div>
+      <div class="demo-container">
+        <div class="demo-panel demo-input">
+          <h3>旅行需求</h3>
+          <div class="demo-form">
+            <div class="form-group">
+              <label>目的地</label>
+              <select id="demoDest">
+                <option value="hangzhou">杭州</option>
+                <option value="chengdu">成都</option>
+                <option value="beijing">北京</option>
+                <option value="shanghai">上海</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>天数</label>
+              <div class="day-selector">
+                <button class="day-btn" data-days="1">1天</button>
+                <button class="day-btn active" data-days="2">2天</button>
+                <button class="day-btn" data-days="3">3天</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>偏好标签</label>
+              <div class="tag-selector">
+                <button class="tag-btn active" data-tag="scenic">景点</button>
+                <button class="tag-btn active" data-tag="food">美食</button>
+                <button class="tag-btn" data-tag="shopping">购物</button>
+                <button class="tag-btn" data-tag="nature">自然</button>
+                <button class="tag-btn" data-tag="culture">文化</button>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-full" id="generateBtn">
+              <span class="btn-text">生成路线</span>
+              <span class="btn-loading" style="display:none">
+                <span class="spinner"></span> AI 生成中...
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="demo-panel demo-map">
+          <div class="map-toolbar">
+            <button class="tool-btn active" data-tool="route" title="路线视图">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14.5a6.5 6.5 0 110-13 6.5 6.5 0 010 13z"/><path d="M10 5v5l3.5 2"/></svg>
+            </button>
+            <button class="tool-btn" data-tool="layers" title="图层切换">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 6l8-3 8 3-8 3-8-3zm0 4l8 3 8-3M2 14l8 3 8-3"/></svg>
+            </button>
+            <button class="tool-btn" data-tool="playback" title="时空回放">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 4l12 6-12 6V4z"/></svg>
+            </button>
+            <div class="playback-controls" id="playbackControls" style="display:none">
+              <button class="play-btn" id="playBtn" title="播放/暂停">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 4l12 6-12 6V4z"/></svg>
+              </button>
+              <input type="range" id="timelineSlider" min="0" max="100" value="0" class="timeline-slider">
+              <span class="timeline-label" id="timelineLabel">Day 1 - 08:00</span>
+            </div>
+          </div>
+          <div id="map" class="map-container"></div>
+          <div class="layer-panel" id="layerPanel" style="display:none">
+            <h4>图层管理</h4>
+            <label class="layer-toggle"><input type="checkbox" checked data-layer="scenic"> 景点层</label>
+            <label class="layer-toggle"><input type="checkbox" data-layer="food"> 餐饮层</label>
+            <label class="layer-toggle"><input type="checkbox" data-layer="hotel"> 住宿层</label>
+            <label class="layer-toggle"><input type="checkbox" data-layer="traffic"> 交通层</label>
+            <label class="layer-toggle"><input type="checkbox" data-layer="heatmap"> 热力图</label>
+            <label class="layer-toggle"><input type="checkbox" data-layer="weather"> 天气层</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 系统架构 -->
+  <section class="section architecture" id="architecture">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">System Architecture</span>
+        <h2 class="section-title">系统架构</h2>
+        <p class="section-desc">五层架构设计，客户端/网关/服务/数据/外部服务解耦，支持弹性扩展</p>
+      </div>
+      <div class="arch-diagram">
+        <div class="arch-layer">
+          <div class="arch-label">客户端层</div>
+          <div class="arch-nodes">
+            <div class="arch-node">Web APP</div>
+            <div class="arch-node">iOS APP</div>
+            <div class="arch-node">Android APP</div>
+          </div>
+        </div>
+        <div class="arch-arrow"><svg viewBox="0 0 20 30" fill="none"><path d="M10 0 V25 M4 19 L10 25 L16 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="arch-layer">
+          <div class="arch-label">网关层</div>
+          <div class="arch-nodes">
+            <div class="arch-node highlight">API Gateway<br><small>认证 / 限流 / 路由</small></div>
+          </div>
+        </div>
+        <div class="arch-arrow"><svg viewBox="0 0 20 30" fill="none"><path d="M10 0 V25 M4 19 L10 25 L16 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="arch-layer">
+          <div class="arch-label">服务层</div>
+          <div class="arch-nodes">
+            <div class="arch-node">用户服务</div>
+            <div class="arch-node highlight">路线生成<br><small>AI 算法</small></div>
+            <div class="arch-node">地图服务<br><small>POI / 路径</small></div>
+            <div class="arch-node">内容服务</div>
+            <div class="arch-node">订单服务</div>
+            <div class="arch-node">足迹服务</div>
+          </div>
+        </div>
+        <div class="arch-arrow"><svg viewBox="0 0 20 30" fill="none"><path d="M10 0 V25 M4 19 L10 25 L16 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="arch-layer">
+          <div class="arch-label">数据层</div>
+          <div class="arch-nodes">
+            <div class="arch-node">PostgreSQL</div>
+            <div class="arch-node">MongoDB</div>
+            <div class="arch-node">Redis</div>
+            <div class="arch-node">Elasticsearch</div>
+            <div class="arch-node">S3 存储</div>
+          </div>
+        </div>
+        <div class="arch-arrow"><svg viewBox="0 0 20 30" fill="none"><path d="M10 0 V25 M4 19 L10 25 L16 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="arch-layer">
+          <div class="arch-label">外部服务</div>
+          <div class="arch-nodes">
+            <div class="arch-node">高德/百度地图</div>
+            <div class="arch-node highlight">AI 大模型</div>
+            <div class="arch-node">飞猪/携程</div>
+            <div class="arch-node">微信/支付宝</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 产品路线 -->
+  <section class="section roadmap" id="roadmap">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Product Roadmap</span>
+        <h2 class="section-title">产品路线</h2>
+        <p class="section-desc">从 MVP 验证到规模化增长，四阶段渐进式交付</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item" data-aos="fade-right">
+          <div class="timeline-marker">MVP</div>
+          <div class="timeline-content">
+            <div class="timeline-period">1-2 个月</div>
+            <h3>验证核心假设</h3>
+            <ul>
+              <li>自然语言需求输入和解析</li>
+              <li>基于规则的路线生成算法</li>
+              <li>地图路线展示和基础交互</li>
+              <li>用户注册和路线保存</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item" data-aos="fade-left">
+          <div class="timeline-marker">Beta</div>
+          <div class="timeline-content">
+            <div class="timeline-period">3-4 个月</div>
+            <h3>完善用户体验</h3>
+            <ul>
+              <li>多图层叠加管理</li>
+              <li>时空演变回放</li>
+              <li>实时导航集成</li>
+              <li>旅行足迹记录</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item" data-aos="fade-right">
+          <div class="timeline-marker">GA</div>
+          <div class="timeline-content">
+            <div class="timeline-period">5-6 个月</div>
+            <h3>商业化闭环</h3>
+            <ul>
+              <li>OTA 预订服务集成</li>
+              <li>社交分享功能</li>
+              <li>会员体系</li>
+              <li>数据分析平台</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item" data-aos="fade-left">
+          <div class="timeline-marker">Scale</div>
+          <div class="timeline-content">
+            <div class="timeline-period">7-12 个月</div>
+            <h3>规模化增长</h3>
+            <ul>
+              <li>多语言支持</li>
+              <li>海外城市覆盖</li>
+              <li>企业版解决方案</li>
+              <li>开放 API 平台</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系我们 -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Contact Us</span>
+        <h2 class="section-title">联系我们</h2>
+        <p class="section-desc">对 AI 个性化旅游路线生成系统感兴趣？欢迎交流合作</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg>
+          </div>
+          <h3>商务合作</h3>
+          <p>business@travelmap-ai.com</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>技术交流</h3>
+          <p>dev@travelmap-ai.com</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          </div>
+          <h3>开源项目</h3>
+          <p>github.com/travelmap-ai</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 24 L16 8 L24 24" stroke="currentColor" stroke-width="2" fill="none"/>
+              <circle cx="16" cy="8" r="3" fill="currentColor"/>
+            </svg>
+            <span>TravelMap AI</span>
+          </a>
+          <p>基于地图可视化的 AI 个性化旅游路线生成系统</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4>产品</h4>
+            <a href="#features">核心功能</a>
+            <a href="#demo">交互演示</a>
+            <a href="#roadmap">产品路线</a>
+          </div>
+          <div>
+            <h4>技术</h4>
+            <a href="#architecture">系统架构</a>
+            <a href="#">API 文档</a>
+            <a href="#">开源贡献</a>
+          </div>
+          <div>
+            <h4>关于</h4>
+            <a href="#contact">联系我们</a>
+            <a href="#">隐私政策</a>
+            <a href="#">使用条款</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TravelMap AI. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
